@@ -32,7 +32,7 @@ namespace FreeTime
             string newsKeys = System.Configuration.ConfigurationManager.AppSettings["newsKey"];
             //var url ="https://newsapi.org/v2/top-headlines?sources=usa-today&apiKey="+newsKeys;
             //string url = "https://newsapi.org/v2/top-headlines?sources=usa-today&apiKey=" + newsKeys;
-            var url = "https://api.nytimes.com/svc/topstories/v2/home.json?api-key=" +newsKeys;
+            var url = "https://newsdata.io/api/1/latest?apikey=" + newsKeys;
 
             //string url2 = "https://newsapi.org/v2/top-headlines?" +
          // "sources=usa-today&" +
@@ -41,13 +41,15 @@ namespace FreeTime
             string[] newsarray = new string[50];
 
             //Temp added 
-            WebClient client = new WebClient();
-            // Optionally specify an encoding for uploading and downloading strings.
-            client.Encoding = System.Text.Encoding.UTF8;
+            WebClient client = new WebClient
+            {
+                // Optionally specify an encoding for uploading and downloading strings.
+                Encoding = System.Text.Encoding.UTF8
+            };
 
             //https://stackoverflow.com/questions/22974169/json-net-deserializeobject-text-encoding
             //https://docs.microsoft.com/en-us/dotnet/api/system.net.webclient.encoding?view=net-6.0
-     
+
 
             var json = client.DownloadString(url);
             // var json = new WebClient().DownloadString(url);
@@ -58,19 +60,22 @@ namespace FreeTime
 
 
 
-           
-            Label newLabel8 = new Label();
-            //newLabel8.Text = " Number of articles " + jObject["articles"].Count().ToString();
-            newLabel8.Text = " Number of articles " + jObject["num_results"].ToString();
+
+            Label newLabel8 = new Label
+            {
+                //newLabel8.Text = " Number of articles " + jObject["articles"].Count().ToString();
+                Text = " Number of articles " + jObject["totalResults"].ToString()
+            };
 
             Panel1.ContentTemplateContainer.Controls.Add(newLabel8);
 
             Panel1.ContentTemplateContainer.Controls.Add(new LiteralControl("<br />"));
             Panel1.ContentTemplateContainer.Controls.Add(new LiteralControl("<br/>"));
-            
-            Label newLabel7 = new Label();
 
-            newLabel7.Text = "New News Artcles";
+            Label newLabel7 = new Label
+            {
+                Text = "New News articles"
+            };
             Panel1.ContentTemplateContainer.Controls.Add(newLabel7);
 
             Panel1.ContentTemplateContainer.Controls.Add(new LiteralControl("<br />"));
@@ -79,7 +84,8 @@ namespace FreeTime
 
             int t = 0;
             //while (t < jObject["articles"].Count())
-            while (t < Convert.ToInt64(jObject["num_results"]))
+            //while (t < Convert.ToInt64(jObject["totalResults"]))
+            while (t < 10)
             {
 
       
@@ -94,8 +100,10 @@ namespace FreeTime
 
                 Panel1.ContentTemplateContainer.Controls.Add(new LiteralControl("<br/>"));
                 Panel1.ContentTemplateContainer.Controls.Add(new LiteralControl("<div style='background-color:purple; border-style:solid; border-width:15px; border-color: purple;' " + " >"));
-                newLabel.Text = "<a href=" + jObject["results"][t]["url"].ToString() + " width='100%' max-width='650px' word-wrap='break-word' >" + "<p style='text-decoration-line:underline; color:white; background-color:purple; border-style:solid; border: 15px purple;text-align:center; font-size:20px' class='hvr-float'   >" + jObject["results"][t]["title"].ToString() + "</p>" + "</a>";
-                
+                //newLabel.Text = "<a href=" + jObject["results"][0]["link"].ToString() + " width='100%' max-width='650px' word-wrap='break-word' >" + "<p style='text-decoration-line:underline; color:white; background-color:purple; border-style:solid; border: 15px purple;text-align:center; font-size:20px' class='hvr-float'   >" + jObject["results"][0]["title"].ToString() + "</p>" + "</a>";
+                newLabel.Text = "<a href=" + jObject["results"][t]["link"].ToString() + " width='100%' max-width='650px' word-wrap='break-word' >" + "<p style='text-decoration-line:underline; color:white; background-color:purple; border-style:solid; border: 15px purple;text-align:center; font-size:20px' class='hvr-float'   >" + jObject["results"][t]["title"].ToString() + "</p>" + "</a>";
+
+
                 Panel1.ContentTemplateContainer.Controls.Add(newLabel);
 
                 Panel1.ContentTemplateContainer.Controls.Add(new LiteralControl("</div>"));
@@ -103,7 +111,9 @@ namespace FreeTime
                 Panel1.ContentTemplateContainer.Controls.Add(new LiteralControl("<br/>"));
 
                 /////////////////////
-                newLabel9.Text = jObject["results"][t]["byline"].ToString();
+
+                newLabel9.Text = jObject["results"][t]["description"].ToString();
+                //newLabel9.Text = jObject["results"][0]["description"].ToString();
 
                 Panel1.ContentTemplateContainer.Controls.Add(newLabel9);
 
@@ -112,13 +122,19 @@ namespace FreeTime
                 Panel1.ContentTemplateContainer.Controls.Add(new LiteralControl("<br/>"));
 
                 //////////////////
+                ///
+
+
+
+
+                //start of image section
                 Image weatherImage2 = new Image();
-                if (jObject["results"][t]["multimedia"][0]["url"].ToString() != "")
+                if (jObject["results"][t]["image_url"].ToString() != "null")
                 {
 
-                    weatherImage2.ImageUrl = jObject["results"][t]["multimedia"][0]["url"].ToString();
+                    weatherImage2.ImageUrl = jObject["results"][t]["image_url"].ToString();
                     //weatherImage2.AlternateText = "Image not available ";
-                    weatherImage2.AlternateText = jObject["results"][t]["multimedia"][0]["caption"].ToString();
+                    weatherImage2.AlternateText = jObject["results"][t]["image_url"].ToString();
 
                 }
                 else
@@ -128,17 +144,21 @@ namespace FreeTime
                 }
                 
                 weatherImage2.CssClass = "img-responsive";
-
+                
 
                 Panel1.ContentTemplateContainer.Controls.Add(new LiteralControl("<br />"));
          
                 Panel1.ContentTemplateContainer.Controls.Add(weatherImage2);
 
                 Panel1.ContentTemplateContainer.Controls.Add(new LiteralControl("<br />"));
+                
 
                 Panel1.ContentTemplateContainer.Controls.Add(new LiteralControl("<br/>"));
 
                 //newLabel2.Text =jObject["results"][t]["title"].ToString();
+
+
+                /*
                 newLabel2.Text= jObject["results"][t]["multimedia"][0]["copyright"].ToString();
 
                 int listOpen2 = Regex.Matches(newLabel2.Text, "<li>").Count;
@@ -168,20 +188,28 @@ namespace FreeTime
                 
                 Panel1.ContentTemplateContainer.Controls.Add(newLabel2);
 
+                */
+
+
+                //this is end of image section
+
 
                 Panel1.ContentTemplateContainer.Controls.Add(new LiteralControl("<br/>"));
 
                 //https://stackoverflow.com/questions/18157620/responsive-solution-for-long-urls-that-exceed-the-device-width
             
-                Panel1.ContentTemplateContainer.Controls.Add(new LiteralControl("<br />"));
+                Panel1.ContentTemplateContainer.Controls.Add(new LiteralControl("<br/>"));
 
-                newLabel4.Text = "Published date <br/>"+jObject["results"][t]["published_date"].ToString();
+                newLabel4.Text = "Published date <br/>" + jObject["results"][t]["pubDate"].ToString();
+
+                //newLabel4.Text = "Published date <br/>"+jObject["results"][0]["pubDate"].ToString();
 
 
                 Panel1.ContentTemplateContainer.Controls.Add(newLabel4);
 
-                newLabel5.Text = jObject["results"][t]["abstract"].ToString();
-                
+                newLabel5.Text = jObject["results"][t]["description"].ToString();
+                //newLabel5.Text = jObject["results"][0]["description"].ToString();
+
                 //newLabel5.Text = jObject["results"][t]["multimedia"][0]["copyright"].ToString();
 
 
@@ -237,7 +265,7 @@ namespace FreeTime
             }
 
             Panel1.ContentTemplateContainer.Controls.Add(new LiteralControl("<br/>"));
-            newLabel6.Text = "powered by New York Times api";
+            newLabel6.Text = "powered by Newsdata.io api";
                 Panel1.ContentTemplateContainer.Controls.Add(newLabel6);
 
                 Panel1.ContentTemplateContainer.Controls.Add(new LiteralControl("<br />"));
