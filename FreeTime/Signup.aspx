@@ -83,7 +83,7 @@
         
         </div>
         <div class="form-group">
-        <asp:Button ID="Button1" runat="server" Text="Signup" OnClick="Button1_Click" />
+        <asp:Button ID="Button1" runat="server" Text="Signup" OnClick="Button1_Click" CausesValidation="False" />
         </div>
     
             <asp:Label ID="WarningLabel" runat="server"></asp:Label>

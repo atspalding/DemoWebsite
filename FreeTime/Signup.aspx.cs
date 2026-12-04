@@ -1,4 +1,5 @@
-﻿using System;
+﻿using FreeTimeWebsite.App_Code;
+using System;
 using System.Collections.Generic;
 using System.Configuration;
 using System.Data.SqlClient;
@@ -8,7 +9,7 @@ using System.Text;
 using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
-using FreeTimeWebsite.App_Code;
+
 
 namespace FreeTimeWebsite
 {
@@ -22,7 +23,7 @@ namespace FreeTimeWebsite
         protected void Button1_Click(object sender, EventArgs e)
         {
 
-
+            
             var UsernameValue = UsernameTextBox.Text;
          
             var passwordValue = PasswordTextBox.Text;
@@ -47,6 +48,8 @@ namespace FreeTimeWebsite
             }
 
            
+
+
 
         }
     }
